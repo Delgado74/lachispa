@@ -19,6 +19,7 @@ on:
         options:
           - main
           - fix/132-remove-boltz-screen
+          - fix/130-redact-api-logs
           - docs/sdd-agents-spec-kit
           - feat/46-facturas-sin-monto
           - feat/117-valor-fiat-entonces-ahora
