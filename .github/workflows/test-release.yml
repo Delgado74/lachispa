@@ -3,21 +3,47 @@ name: Test release (arm64-v8a)
 # Workflow personal del fork. NO debe viajar a upstream.
 # Vive solo en Delgado74/lachispa:main y compila una rama concreta bajo demanda,
 # publicando un APK debug-signed arm64-v8a como prerelease para probarlo.
+#
+# Uso: Actions -> Test release (arm64-v8a) -> Run workflow
+#      "Use workflow from": main
+#      branch: rama a compilar (lista desplegable)
+#      custom_branch: opcional, para una rama que aún no esté en la lista
 on:
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Rama a compilar (ej. fix/132-remove-boltz-screen)'
+        description: 'Rama a compilar'
         required: true
         default: 'main'
+        type: choice
+        options:
+          - main
+          - fix/132-remove-boltz-screen
+          - docs/sdd-agents-spec-kit
+          - feat/46-facturas-sin-monto
+          - feat/117-valor-fiat-entonces-ahora
+          - feat/hce-receive
+          - feat/nfc-payment-only
+          - feat/total
+          - feature/invoice-key-clean
+          - feature/qr-from-gallery
+          - fix/clear-invoice-removes-from-history
+          - fix/mounted-guard-amount-screen
+      custom_branch:
+        description: 'Opcional: otra rama (tiene prioridad sobre el selector)'
+        required: false
+        default: ''
         type: string
 
 permissions:
   contents: write
 
 concurrency:
-  group: test-release-${{ inputs.branch }}
+  group: test-release-${{ inputs.custom_branch != '' && inputs.custom_branch || inputs.branch }}
   cancel-in-progress: true
+
+env:
+  TARGET_BRANCH: ${{ inputs.custom_branch != '' && inputs.custom_branch || inputs.branch }}
 
 jobs:
   build-test-apk:
@@ -26,7 +52,7 @@ jobs:
       - name: Checkout selected branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch }}
+          ref: ${{ env.TARGET_BRANCH }}
           fetch-depth: 0
 
       - name: Setup Java
@@ -60,7 +86,7 @@ jobs:
       - name: Prepare APK and tag
         id: meta
         run: |
-          BRANCH="${{ inputs.branch }}"
+          BRANCH="${TARGET_BRANCH}"
           SAFE_BRANCH="${BRANCH//\//-}"
           SHORT_SHA="$(git rev-parse --short=7 HEAD)"
           TAG="test-${SAFE_BRANCH}-${SHORT_SHA}"
@@ -75,7 +101,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          target_commitish: ${{ inputs.branch }}
+          target_commitish: ${{ env.TARGET_BRANCH }}
           name: 'Test ${{ steps.meta.outputs.branch }} (${{ steps.meta.outputs.sha }})'
           prerelease: true
           generate_release_notes: false
