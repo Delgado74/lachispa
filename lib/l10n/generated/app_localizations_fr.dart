@@ -1050,4 +1050,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get api_error_unknown => 'Erreur inattendue du serveur';
+
+  @override
+  String get session_end_token_revoked => 'Le serveur a mis à jour sa sécurité. Veuillez vous reconnecter.';
+
+  @override
+  String get session_end_account_disabled => 'Votre compte est désactivé sur ce serveur.';
+
+  @override
+  String get session_end_unknown => 'Votre session n\'est plus valide. Veuillez vous reconnecter.';
 }

@@ -1044,4 +1044,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get api_error_unknown => 'Unerwarteter Serverfehler';
+
+  @override
+  String get session_end_token_revoked => 'Der Server hat seine Sicherheit aktualisiert. Bitte melde dich erneut an.';
+
+  @override
+  String get session_end_account_disabled => 'Dein Konto ist auf diesem Server deaktiviert.';
+
+  @override
+  String get session_end_unknown => 'Deine Sitzung ist nicht mehr gültig. Bitte melde dich erneut an.';
 }

@@ -1936,6 +1936,10 @@ abstract class AppLocalizations {
   String get api_error_server;
   String get api_error_network;
   String get api_error_unknown;
+
+  String get session_end_token_revoked;
+  String get session_end_account_disabled;
+  String get session_end_unknown;
 }
 
 class _AppLocalizationsDelegate
