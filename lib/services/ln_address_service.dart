@@ -399,11 +399,11 @@ class LNAddressService {
         keyAuthenticated: true,
       );
 
-      // Keep the dedicated "wallet not found" guidance: it is actionable and
-      // distinct from a rotated key.
+      // LNbits uses the same "Wallet not found." detail for a rotated key, so
+      // keep the actionable guidance for the stale-key case.
       if (apiError.kind == ApiErrorKind.walletKeyStale &&
           detail != null &&
-          detail.contains('Wallet not found')) {
+          detail.toLowerCase().contains('wallet not found')) {
         throw Exception('🚫 Wallet not found\n\n' +
             'Wallet with ID "$walletId" was not found on the server.\n\n'
             'Try logout/login or select another wallet.');
