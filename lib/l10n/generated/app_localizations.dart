@@ -1953,6 +1953,9 @@ abstract class AppLocalizations {
   String get two_factor_recovery_instructions;
   String get two_factor_continue;
   String get two_factor_cancel;
+
+  String get wallet_key_rotation_recovered;
+  String get wallet_key_rotation_unrecoverable;
 }
 
 class _AppLocalizationsDelegate
