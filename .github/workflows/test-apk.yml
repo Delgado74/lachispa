@@ -42,6 +42,14 @@ on:
         required: false
         default: ''
         type: string
+      build_mode:
+        description: 'release (aceptación) o debug (para inspeccionar logs)'
+        required: true
+        default: 'release'
+        type: choice
+        options:
+          - release
+          - debug
 
 permissions:
   contents: write
@@ -52,6 +60,7 @@ concurrency:
 
 env:
   TARGET_BRANCH: ${{ inputs.custom_branch != '' && inputs.custom_branch || inputs.branch }}
+  BUILD_MODE: ${{ inputs.build_mode || 'release' }}
 
 jobs:
   build-test-apk:
@@ -88,8 +97,15 @@ jobs:
 
       # android/app/build.gradle.kts signs release builds with the debug
       # keystore, which is exactly what we want for an installable test build.
-      - name: Build arm64-v8a APK (debug-signed release)
-        run: flutter build apk --release --split-per-abi
+      # `debug` builds are only for inspecting logs: kDebugMode is true there,
+      # so the app emits its redacted diagnostics.
+      - name: Build arm64-v8a APK (${{ env.BUILD_MODE }})
+        run: |
+          if [ "$BUILD_MODE" = "debug" ]; then
+            flutter build apk --debug --target-platform android-arm64
+          else
+            flutter build apk --release --target-platform android-arm64
+          fi
 
       - name: Prepare APK and tag
         id: meta
@@ -98,12 +114,18 @@ jobs:
           SAFE_BRANCH="${BRANCH//\//-}"
           SHORT_SHA="$(git rev-parse --short=7 HEAD)"
           TAG="test-${SAFE_BRANCH}-${SHORT_SHA}"
+          if [ "$BUILD_MODE" = "debug" ]; then
+            TAG="${TAG}-debug"
+            APK="build/app/outputs/flutter-apk/app-debug.apk"
+          else
+            APK="build/app/outputs/flutter-apk/app-release.apk"
+          fi
           mkdir -p release-apks
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
-            "release-apks/lachispa-${TAG}-arm64-v8a.apk"
+          cp "$APK" "release-apks/lachispa-${TAG}-arm64-v8a.apk"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
           echo "sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "mode=${BUILD_MODE}" >> "$GITHUB_OUTPUT"
 
       - name: Show built revision
         run: |
@@ -111,6 +133,7 @@ jobs:
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "- Branch: \`${{ steps.meta.outputs.branch }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- Commit: \`${{ steps.meta.outputs.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Modo: \`${{ steps.meta.outputs.mode }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- Workflow source: \`${{ github.sha }}\` (main)" >> "$GITHUB_STEP_SUMMARY"
           echo "- APK: \`lachispa-${{ steps.meta.outputs.tag }}-arm64-v8a.apk\`" >> "$GITHUB_STEP_SUMMARY"
 
@@ -127,6 +150,7 @@ jobs:
 
             - Rama: `${{ steps.meta.outputs.branch }}`
             - Commit: `${{ steps.meta.outputs.sha }}`
+            - Modo: `${{ steps.meta.outputs.mode }}` (release = aceptación; debug = inspeccionar logs)
             - Arquitectura: `arm64-v8a`
             - Firma: debug (instalable, no apta para tiendas)
             - Flutter: 3.41.9
