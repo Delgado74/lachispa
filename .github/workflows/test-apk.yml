@@ -25,6 +25,7 @@ on:
           - fix/123-login-single-endpoint
           - fix/126-session-invalidation
           - fix/122-two-factor-auth
+          - fix/125-wallet-key-rotation
           - docs/sdd-agents-spec-kit
           - feat/46-facturas-sin-monto
           - feat/117-valor-fiat-entonces-ahora
