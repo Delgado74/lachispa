@@ -26,6 +26,7 @@ on:
           - fix/126-session-invalidation
           - fix/122-two-factor-auth
           - fix/125-wallet-key-rotation
+          - fix/131-invoice-key-reads
           - docs/sdd-agents-spec-kit
           - feat/46-facturas-sin-monto
           - feat/117-valor-fiat-entonces-ahora
