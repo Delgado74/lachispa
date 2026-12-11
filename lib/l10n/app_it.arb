@@ -371,5 +371,8 @@
   "api_error_validation": "Il server ha rifiutato i dati inviati",
   "api_error_server": "Il server non è disponibile in questo momento",
   "api_error_network": "Impossibile raggiungere il server. Controlla la connessione.",
-  "api_error_unknown": "Errore imprevisto del server"
+  "api_error_unknown": "Errore imprevisto del server",
+  "session_end_token_revoked": "Il server ha aggiornato la sicurezza. Accedi di nuovo.",
+  "session_end_account_disabled": "Il tuo account è disabilitato su questo server.",
+  "session_end_unknown": "La tua sessione non è più valida. Accedi di nuovo."
 }

@@ -371,5 +371,8 @@
   "api_error_validation": "El servidor rechazó los datos enviados",
   "api_error_server": "El servidor no está disponible en este momento",
   "api_error_network": "No se puede conectar con el servidor. Revisa tu conexión.",
-  "api_error_unknown": "Error inesperado del servidor"
+  "api_error_unknown": "Error inesperado del servidor",
+  "session_end_token_revoked": "El servidor actualizó su seguridad. Vuelve a iniciar sesión.",
+  "session_end_account_disabled": "Tu cuenta está deshabilitada en este servidor.",
+  "session_end_unknown": "Tu sesión ya no es válida. Vuelve a iniciar sesión."
 }

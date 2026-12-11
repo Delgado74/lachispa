@@ -1014,4 +1014,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get api_error_unknown => 'Error inesperado del servidor';
+
+  @override
+  String get session_end_token_revoked => 'El servidor actualizó su seguridad. Vuelve a iniciar sesión.';
+
+  @override
+  String get session_end_account_disabled => 'Tu cuenta está deshabilitada en este servidor.';
+
+  @override
+  String get session_end_unknown => 'Tu sesión ya no es válida. Vuelve a iniciar sesión.';
 }
