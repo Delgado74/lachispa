@@ -1940,6 +1940,19 @@ abstract class AppLocalizations {
   String get session_end_token_revoked;
   String get session_end_account_disabled;
   String get session_end_unknown;
+
+  String get two_factor_title;
+  String get two_factor_instructions;
+  String get two_factor_code_label;
+  String get two_factor_verify;
+  String get two_factor_enrollment_title;
+  String get two_factor_enrollment_instructions;
+  String get two_factor_secret_label;
+  String get two_factor_invalid_code;
+  String get two_factor_recovery_title;
+  String get two_factor_recovery_instructions;
+  String get two_factor_continue;
+  String get two_factor_cancel;
 }
 
 class _AppLocalizationsDelegate
