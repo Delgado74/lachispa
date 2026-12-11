@@ -23,6 +23,7 @@ on:
           - fix/130-redact-api-logs
           - fix/127-api-error-mapping
           - fix/123-login-single-endpoint
+          - fix/126-session-invalidation
           - docs/sdd-agents-spec-kit
           - feat/46-facturas-sin-monto
           - feat/117-valor-fiat-entonces-ahora
