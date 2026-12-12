@@ -188,7 +188,6 @@
   "copy_invoice_button": "Копировать счёт",
   "invoice_copied_message": "Счёт скопирован в буфер обмена",
 
-
   "no_wallet_error": "Нет доступного основного кошелька",
   "invalid_session_error": "Нет активной сессии",
   "send_error_prefix": "Ошибка обработки отправки: ",
@@ -270,21 +269,6 @@
   },
   "fixed_float_external_browser": "Откроет Fixed Float во внешнем браузере",
   "fixed_float_within_app": "Открывает Fixed Float в приложении",
-
-  "boltz_loading": "Загрузка Boltz...",
-  "boltz_description": "Атомные свопы Bitcoin и Lightning\nбез доверия",
-  "boltz_webview_error": "WebView недоступен на этой платформе.\nОткроется во внешнем браузере.",
-  "boltz_open_button": "Открыть Boltz",
-  "boltz_error_opening": "Ошибка открытия Boltz: {error}",
-  "@boltz_error_opening": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "boltz_external_browser": "Откроет Boltz во внешнем браузере",
-  "boltz_within_app": "Открывает Boltz в приложении",
 
   "add_note_optional": "Добавить заметку (необязательно)",
 
@@ -377,5 +361,15 @@
   "share_ready_message": "Готово к отправке",
   "lnurl_copied_message": "LNURL скопирован в буфер обмена",
   "qr_scanner_title": "Сканировать QR",
-  "qr_scanner_instructions": "Наведите камеру на QR-код\nчтобы сканировать счёт или адрес"
+  "qr_scanner_instructions": "Наведите камеру на QR-код\nчтобы сканировать счёт или адрес",
+  "api_error_unauthenticated": "Неверные учётные данные",
+  "api_error_forbidden": "У вас нет прав на эту операцию",
+  "api_error_registration_disabled": "Этот сервер не разрешает публичную регистрацию",
+  "api_error_account_disabled": "Эта учётная запись отключена на сервере",
+  "api_error_wallet_key_stale": "Ключ вашего кошелька больше недействителен. Перезагрузите кошелёк.",
+  "api_error_rate_limited": "Слишком много попыток. Подождите и повторите.",
+  "api_error_validation": "Сервер отклонил отправленные данные",
+  "api_error_server": "Сервер сейчас недоступен",
+  "api_error_network": "Не удаётся подключиться к серверу. Проверьте соединение.",
+  "api_error_unknown": "Неожиданная ошибка сервера"
 }

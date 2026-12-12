@@ -855,31 +855,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fixed_float_within_app => 'Открывает Fixed Float в приложении';
 
   @override
-  String get boltz_loading => 'Загрузка Boltz...';
-
-  @override
-  String get boltz_description =>
-      'Атомные свопы Bitcoin и Lightning\nбез доверия';
-
-  @override
-  String get boltz_webview_error =>
-      'WebView недоступен на этой платформе.\nОткроется во внешнем браузере.';
-
-  @override
-  String get boltz_open_button => 'Открыть Boltz';
-
-  @override
-  String boltz_error_opening(String error) {
-    return 'Ошибка открытия Boltz: $error';
-  }
-
-  @override
-  String get boltz_external_browser => 'Откроет Boltz во внешнем браузере';
-
-  @override
-  String get boltz_within_app => 'Открывает Boltz в приложении';
-
-  @override
   String get add_note_optional => 'Добавить заметку (необязательно)';
 
   @override
@@ -993,4 +968,39 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get qr_scanner_instructions =>
       'Наведите камеру на QR-код\nчтобы сканировать счёт или адрес';
+
+  @override
+  String get api_error_unauthenticated => 'Неверные учётные данные';
+
+  @override
+  String get api_error_forbidden => 'У вас нет прав на эту операцию';
+
+  @override
+  String get api_error_registration_disabled =>
+      'Этот сервер не разрешает публичную регистрацию';
+
+  @override
+  String get api_error_account_disabled =>
+      'Эта учётная запись отключена на сервере';
+
+  @override
+  String get api_error_wallet_key_stale =>
+      'Ключ вашего кошелька больше недействителен. Перезагрузите кошелёк.';
+
+  @override
+  String get api_error_rate_limited =>
+      'Слишком много попыток. Подождите и повторите.';
+
+  @override
+  String get api_error_validation => 'Сервер отклонил отправленные данные';
+
+  @override
+  String get api_error_server => 'Сервер сейчас недоступен';
+
+  @override
+  String get api_error_network =>
+      'Не удаётся подключиться к серверу. Проверьте соединение.';
+
+  @override
+  String get api_error_unknown => 'Неожиданная ошибка сервера';
 }

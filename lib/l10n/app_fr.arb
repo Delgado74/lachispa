@@ -188,7 +188,6 @@
   "copy_invoice_button": "Copier la facture",
   "invoice_copied_message": "Facture copiée dans le presse-papiers",
 
-
   "no_wallet_error": "Aucun portefeuille principal disponible",
   "invalid_session_error": "Aucune session active",
   "send_error_prefix": "Erreur lors du traitement de l'envoi : ",
@@ -270,21 +269,6 @@
   },
   "fixed_float_external_browser": "Ouvrira Fixed Float dans le navigateur externe",
   "fixed_float_within_app": "Ouvre Fixed Float dans l'application",
-
-  "boltz_loading": "Chargement de Boltz...",
-  "boltz_description": "Échanges atomiques Bitcoin et Lightning\nsans confiance",
-  "boltz_webview_error": "WebView non disponible sur cette plateforme.\nOuverture dans le navigateur externe.",
-  "boltz_open_button": "Ouvrir Boltz",
-  "boltz_error_opening": "Erreur lors de l'ouverture de Boltz : {error}",
-  "@boltz_error_opening": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "boltz_external_browser": "Ouvrira Boltz dans le navigateur externe",
-  "boltz_within_app": "Ouvre Boltz dans l'application",
 
   "add_note_optional": "Ajouter une note (optionnel)",
 
@@ -377,5 +361,15 @@
   "share_ready_message": "Prêt à partager",
   "lnurl_copied_message": "LNURL copié dans le presse-papiers",
   "qr_scanner_title": "Scanner QR",
-  "qr_scanner_instructions": "Pointez la caméra vers le code QR\npour scanner la facture ou l'adresse"
+  "qr_scanner_instructions": "Pointez la caméra vers le code QR\npour scanner la facture ou l'adresse",
+  "api_error_unauthenticated": "Identifiants invalides",
+  "api_error_forbidden": "Vous n'avez pas la permission pour cette opération",
+  "api_error_registration_disabled": "Ce serveur n'autorise pas l'inscription publique",
+  "api_error_account_disabled": "Ce compte est désactivé sur le serveur",
+  "api_error_wallet_key_stale": "Votre clé de portefeuille n'est plus valide. Rechargez le portefeuille.",
+  "api_error_rate_limited": "Trop de tentatives. Patientez un instant et réessayez.",
+  "api_error_validation": "Le serveur a rejeté les données envoyées",
+  "api_error_server": "Le serveur est indisponible pour le moment",
+  "api_error_network": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+  "api_error_unknown": "Erreur inattendue du serveur"
 }

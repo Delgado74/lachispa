@@ -864,31 +864,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Abre Fixed Float dentro de la aplicación';
 
   @override
-  String get boltz_loading => 'Cargando Boltz...';
-
-  @override
-  String get boltz_description =>
-      'Intercambios atómicos sin confianza\nde Bitcoin y Lightning';
-
-  @override
-  String get boltz_webview_error =>
-      'WebView no disponible en esta plataforma.\nSe abrirá en navegador externo.';
-
-  @override
-  String get boltz_open_button => 'Abrir Boltz';
-
-  @override
-  String boltz_error_opening(String error) {
-    return 'Error abriendo Boltz: $error';
-  }
-
-  @override
-  String get boltz_external_browser => 'Se abrirá Boltz en navegador externo';
-
-  @override
-  String get boltz_within_app => 'Abre Boltz dentro de la aplicación';
-
-  @override
   String get add_note_optional => 'Añadir una nota (opcional)';
 
   @override
@@ -1003,4 +978,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get qr_scanner_instructions =>
       'Apunta la cámara al código QR\npara escanear la factura o dirección';
+
+  @override
+  String get api_error_unauthenticated => 'Credenciales inválidas';
+
+  @override
+  String get api_error_forbidden => 'No tienes permiso para esta operación';
+
+  @override
+  String get api_error_registration_disabled =>
+      'Este servidor no permite el registro público';
+
+  @override
+  String get api_error_account_disabled =>
+      'Esta cuenta está deshabilitada en el servidor';
+
+  @override
+  String get api_error_wallet_key_stale =>
+      'La clave de tu billetera ya no es válida. Recarga la billetera.';
+
+  @override
+  String get api_error_rate_limited =>
+      'Demasiados intentos. Espera un momento e inténtalo de nuevo.';
+
+  @override
+  String get api_error_validation => 'El servidor rechazó los datos enviados';
+
+  @override
+  String get api_error_server =>
+      'El servidor no está disponible en este momento';
+
+  @override
+  String get api_error_network =>
+      'No se puede conectar con el servidor. Revisa tu conexión.';
+
+  @override
+  String get api_error_unknown => 'Error inesperado del servidor';
 }

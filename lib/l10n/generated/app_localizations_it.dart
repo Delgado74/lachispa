@@ -878,31 +878,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get fixed_float_within_app => 'Apre Fixed Float nell\'applicazione';
 
   @override
-  String get boltz_loading => 'Caricamento Boltz...';
-
-  @override
-  String get boltz_description =>
-      'Scambi atomici Bitcoin e Lightning\nsenza fiducia';
-
-  @override
-  String get boltz_webview_error =>
-      'WebView non disponibile su questa piattaforma.\nAprirà nel browser esterno.';
-
-  @override
-  String get boltz_open_button => 'Apri Boltz';
-
-  @override
-  String boltz_error_opening(String error) {
-    return 'Errore nell\'apertura di Boltz: $error';
-  }
-
-  @override
-  String get boltz_external_browser => 'Aprirà Boltz nel browser esterno';
-
-  @override
-  String get boltz_within_app => 'Apre Boltz nell\'applicazione';
-
-  @override
   String get add_note_optional => 'Aggiungi nota (opzionale)';
 
   @override
@@ -1017,4 +992,40 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get qr_scanner_instructions =>
       'Punta la fotocamera sul codice QR\nper scansionare la fattura o l\'indirizzo';
+
+  @override
+  String get api_error_unauthenticated => 'Credenziali non valide';
+
+  @override
+  String get api_error_forbidden => 'Non hai il permesso per questa operazione';
+
+  @override
+  String get api_error_registration_disabled =>
+      'Questo server non consente la registrazione pubblica';
+
+  @override
+  String get api_error_account_disabled =>
+      'Questo account è disabilitato sul server';
+
+  @override
+  String get api_error_wallet_key_stale =>
+      'La chiave del tuo wallet non è più valida. Ricarica il wallet.';
+
+  @override
+  String get api_error_rate_limited =>
+      'Troppi tentativi. Attendi un momento e riprova.';
+
+  @override
+  String get api_error_validation => 'Il server ha rifiutato i dati inviati';
+
+  @override
+  String get api_error_server =>
+      'Il server non è disponibile in questo momento';
+
+  @override
+  String get api_error_network =>
+      'Impossibile raggiungere il server. Controlla la connessione.';
+
+  @override
+  String get api_error_unknown => 'Errore imprevisto del server';
 }

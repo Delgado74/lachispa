@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../core/api/api_error_localization.dart';
 import '../providers/auth_provider.dart';
 import '../providers/server_provider.dart';
 import '../services/user_credentials_service.dart';
@@ -108,45 +109,20 @@ class _LoginScreenState extends State<LoginScreen>
       });
       print('[LoginScreen] Current server initialized: $_currentServerUrl');
       _loadInitialUsers();
-      _debugPrintAllUsers();
     });
-  }
-  
-  Future<void> _debugPrintAllUsers() async {
-    try {
-      final allUsers = await _credentialsService.getAllUsers();
-      print('[LoginScreen] === DEBUG: All users in DB ===');
-      for (final user in allUsers) {
-        print('[LoginScreen] ${user.username} @ ${user.serverUrl} (remember: ${user.rememberPassword})');
-      }
-      print('[LoginScreen] === Total: ${allUsers.length} users ===');
-    } catch (e) {
-      print('[LoginScreen] Error en debug: $e');
-    }
   }
   
   Future<void> _loadInitialUsers() async {
     try {
-      print('[LoginScreen] Loading initial users for server: $_currentServerUrl');
-      
-      // Debug: Check all users first
-      final allUsers = await _credentialsService.getAllUsers();
-      print('[LoginScreen] Total users in DB: ${allUsers.length}');
-      for (final user in allUsers) {
-        print('[LoginScreen] 👤 ${user.username} @ ${user.serverUrl} (remember: ${user.rememberPassword})');
-      }
-      
-      // Load users for current server
+      // Load users for current server. Do not log the saved usernames or
+      // server URLs: they are account identifiers.
       final users = await _credentialsService.getSavedUsers(_currentServerUrl);
-      print('[LoginScreen] Users for current server: ${users.length}');
       
       if (users.isNotEmpty) {
         setState(() {
           _usernameSuggestions = users.map((user) => user.username).toList();
         });
-        print('[LoginScreen] Suggestions updated: $_usernameSuggestions');
       } else {
-        print('[LoginScreen] No saved users found for this server');
         setState(() {
           _usernameSuggestions = [];
         });
@@ -582,7 +558,11 @@ class _LoginScreenState extends State<LoginScreen>
         final authProvider = Provider.of<AuthProvider>(context, listen: false);
         if (authProvider.errorMessage != null) {
           print('[LoginScreen] Mostrando error: ${authProvider.errorMessage}');
-          final errorMessage = AppLocalizations.of(context)!.login_error_prefix + authProvider.errorMessage!;
+          final l10n = AppLocalizations.of(context)!;
+          final apiError = authProvider.apiError;
+          final errorMessage = apiError != null
+              ? apiError.localizedMessageWithDetail(l10n)
+              : l10n.login_error_prefix + authProvider.errorMessage!;
           _showErrorDialog(context, errorMessage);
         }
       } else if (_hasNavigated) {

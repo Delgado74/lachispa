@@ -188,7 +188,6 @@
   "copy_invoice_button": "Copiar fatura",
   "invoice_copied_message": "Fatura copiada para a área de transferência",
 
-
   "no_wallet_error": "Sem carteira principal disponível",
   "invalid_session_error": "Sem sessão ativa",
   "send_error_prefix": "Erro ao processar envio: ",
@@ -270,21 +269,6 @@
   },
   "fixed_float_external_browser": "Abrirá Fixed Float no navegador externo",
   "fixed_float_within_app": "Abre Fixed Float dentro da aplicação",
-
-  "boltz_loading": "A carregar Boltz...",
-  "boltz_description": "Trocas atómicas de Bitcoin e Lightning\nsem necessidade de confiança",
-  "boltz_webview_error": "WebView não disponível nesta plataforma.\nAbrirá no navegador externo.",
-  "boltz_open_button": "Abrir Boltz",
-  "boltz_error_opening": "Erro ao abrir Boltz: {error}",
-  "@boltz_error_opening": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "boltz_external_browser": "Abrirá Boltz no navegador externo",
-  "boltz_within_app": "Abre Boltz dentro da aplicação",
 
   "add_note_optional": "Adicionar uma nota (opcional)",
 
@@ -377,5 +361,15 @@
   "share_ready_message": "Pronto para compartilhar",
   "lnurl_copied_message": "LNURL copiado para a área de transferência",
   "qr_scanner_title": "Escanear QR",
-  "qr_scanner_instructions": "Aponte a câmera para o código QR\npara escanear a fatura ou endereço"
+  "qr_scanner_instructions": "Aponte a câmera para o código QR\npara escanear a fatura ou endereço",
+  "api_error_unauthenticated": "Credenciais inválidas",
+  "api_error_forbidden": "Não tem permissão para esta operação",
+  "api_error_registration_disabled": "Este servidor não permite registo público",
+  "api_error_account_disabled": "Esta conta está desativada no servidor",
+  "api_error_wallet_key_stale": "A chave da sua carteira já não é válida. Recarregue a carteira.",
+  "api_error_rate_limited": "Demasiadas tentativas. Aguarde um momento e tente novamente.",
+  "api_error_validation": "O servidor rejeitou os dados enviados",
+  "api_error_server": "O servidor não está disponível neste momento",
+  "api_error_network": "Não é possível contactar o servidor. Verifique a ligação.",
+  "api_error_unknown": "Erro inesperado do servidor"
 }
