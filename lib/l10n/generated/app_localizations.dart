@@ -1944,8 +1944,22 @@ abstract class AppLocalizations {
   /// **'Error inesperado del servidor'**
   String get api_error_unknown;
 
+  /// No description provided for @session_end_token_revoked.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sesión expiró o el servidor la revocó. Vuelve a iniciar sesión.'**
   String get session_end_token_revoked;
+
+  /// No description provided for @session_end_account_disabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta está deshabilitada en este servidor.'**
   String get session_end_account_disabled;
+
+  /// No description provided for @session_end_unknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sesión ya no es válida. Vuelve a iniciar sesión.'**
   String get session_end_unknown;
 }
 

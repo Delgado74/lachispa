@@ -1030,11 +1030,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get api_error_unknown => 'Errore imprevisto del server';
 
   @override
-  String get session_end_token_revoked => 'Il server ha aggiornato la sicurezza. Accedi di nuovo.';
+  String get session_end_token_revoked =>
+      'La tua sessione è scaduta o è stata revocata dal server. Accedi di nuovo.';
 
   @override
-  String get session_end_account_disabled => 'Il tuo account è disabilitato su questo server.';
+  String get session_end_account_disabled =>
+      'Il tuo account è disabilitato su questo server.';
 
   @override
-  String get session_end_unknown => 'La tua sessione non è più valida. Accedi di nuovo.';
+  String get session_end_unknown =>
+      'La tua sessione non è più valida. Accedi di nuovo.';
 }
