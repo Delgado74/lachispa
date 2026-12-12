@@ -19,20 +19,13 @@ on:
         type: choice
         options:
           - main
-          - fix/132-remove-boltz-screen
-          - fix/130-redact-api-logs
-          - fix/127-api-error-mapping
           - fix/123-login-single-endpoint
           - fix/126-session-invalidation
           - fix/122-two-factor-auth
           - fix/125-wallet-key-rotation
           - fix/131-invoice-key-reads
-          - docs/sdd-agents-spec-kit
-          - feat/46-facturas-sin-monto
           - feat/117-valor-fiat-entonces-ahora
           - feat/hce-receive
-          - feat/nfc-payment-only
-          - feat/total
           - feature/invoice-key-clean
           - feature/qr-from-gallery
           - fix/clear-invoice-removes-from-history
