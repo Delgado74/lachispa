@@ -1005,11 +1005,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get api_error_unknown => 'Неожиданная ошибка сервера';
 
   @override
-  String get session_end_token_revoked => 'Сервер обновил безопасность. Войдите снова.';
+  String get session_end_token_revoked =>
+      'Ваша сессия истекла или была отозвана сервером. Войдите снова.';
 
   @override
-  String get session_end_account_disabled => 'Ваша учётная запись отключена на этом сервере.';
+  String get session_end_account_disabled =>
+      'Ваша учётная запись отключена на этом сервере.';
 
   @override
-  String get session_end_unknown => 'Ваша сессия больше недействительна. Войдите снова.';
+  String get session_end_unknown =>
+      'Ваша сессия больше недействительна. Войдите снова.';
 }

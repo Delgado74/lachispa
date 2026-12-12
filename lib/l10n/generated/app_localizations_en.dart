@@ -1002,11 +1002,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get api_error_unknown => 'Unexpected server error';
 
   @override
-  String get session_end_token_revoked => 'The server updated its security. Please sign in again.';
+  String get session_end_token_revoked =>
+      'Your session expired or was revoked by the server. Please sign in again.';
 
   @override
-  String get session_end_account_disabled => 'Your account is disabled on this server.';
+  String get session_end_account_disabled =>
+      'Your account is disabled on this server.';
 
   @override
-  String get session_end_unknown => 'Your session is no longer valid. Please sign in again.';
+  String get session_end_unknown =>
+      'Your session is no longer valid. Please sign in again.';
 }
