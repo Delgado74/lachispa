@@ -19,14 +19,15 @@ on:
         type: choice
         options:
           - main
+          - docs/sync-project-documentation
           - feat/117-valor-fiat-entonces-ahora
           - feat/150-slide-to-pay
-          - feat/152-home-qr-scanner
-          - feat/156-format-satoshi-amounts
+          - feat/151-payment-result-screen
+          - feat/153-home-recent-activity
           - feat/hce-receive
           - feature/invoice-key-clean
           - feature/qr-from-gallery
-          - fix/155-localize-settings-currency
+          - fix/169-payment-network-errors
           - fix/clear-invoice-removes-from-history
           - fix/mounted-guard-amount-screen
       custom_branch:
